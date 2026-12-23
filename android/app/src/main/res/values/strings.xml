@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Estoque SAO 7 BBM Canelas</string>
+    <string name="title_activity_main">Estoque SAO 7 BBM Canelas</string>
+    <string name="package_name">br.mg.cbmmg.sao7.canelas.estoque</string>
+    <string name="custom_url_scheme">br.mg.cbmmg.sao7.canelas.estoque</string>
+</resources>
