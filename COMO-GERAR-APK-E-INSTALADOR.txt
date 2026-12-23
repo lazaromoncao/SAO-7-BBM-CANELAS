@@ -24,12 +24,12 @@ COMO GERAR OS INSTALADORES
 CONFIGURAÇÃO ONLINE (NECESSÁRIA PARA COMPARTILHAR DADOS)
 1. Crie um projeto em https://supabase.com/.
 2. No SQL Editor, execute o arquivo supabase.sql.
-3. Em Project Settings > API, copie Project URL e a chave anon/publicable.
-4. Abra o app instalado e informe esses dois dados na tela Configuração necessária.
+3. Em Project Settings > API Keys, copie a chave publicável (ou a chave anon legada). A URL do projeto é https://wnyqpgbtcechpagmmnne.supabase.co; o endpoint REST https://wnyqpgbtcechpagmmnne.supabase.co/rest/v1/ também é aceito e convertido automaticamente pelo app.
+4. A chave publishable está configurada no build do aplicativo. O workflow gera o APK conectado automaticamente; builds locais também usam essa chave, a menos que uma chave seja fornecida pelas variáveis de ambiente.
 5. Cada funcionário cria sua própria conta com e-mail e senha.
 
 SEGURANÇA
-Nunca informe nem embuta a chave service_role. Use somente a chave pública anon/publishable com as políticas RLS do SQL. Faça testes com dados fictícios antes do uso operacional. A conta/projeto Supabase e a hospedagem/serviço de backend precisam permanecer ativos para sincronização entre dispositivos.
+Nunca informe nem embuta a chave service_role/secret. Use somente a chave pública anon/publishable com as políticas RLS do SQL. A chave publicável ficará incluída no APK (é pública por definição); a segurança dos dados depende das políticas RLS. Faça testes com dados fictícios antes do uso operacional. A conta/projeto Supabase e a hospedagem/serviço de backend precisam permanecer ativos para sincronização entre dispositivos.
 
 OBSERVAÇÃO
 O APK gerado pelo workflow é uma versão debug para instalação interna/testes. Para distribuição institucional ampla, recomenda-se gerar e assinar uma versão release com uma chave de assinatura mantida em segurança.
