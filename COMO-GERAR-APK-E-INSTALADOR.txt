@@ -1,35 +1,15 @@
 CONTROLE DE ESTOQUE E PATRIMÔNIO DA SAO 7 BBM - CANELAS
-Pacote de preparação para Android e Windows
+Aplicativo Android offline
 
-O QUE ESTE PACOTE CONTÉM
-- Aplicativo web original com login individual, materiais, patrimônio, fotos e movimentações.
-- Projeto Capacitor para gerar APK Android.
-- Projeto Electron para gerar instalador Windows (.exe).
-- Workflow de compilação automática no GitHub Actions.
-- SQL do banco Supabase.
+O aplicativo funciona sem internet ou compartilhamento. Os materiais são guardados no armazenamento local do dispositivo. O CSV importado é atualizado pelo número de patrimônio; exporte regularmente uma cópia de segurança, pois os dados locais não são sincronizados nem recuperados automaticamente ao trocar ou restaurar o aparelho.
 
-IMPORTANTE SOBRE O ESTÁGIO
-Este pacote contém os projetos e a automação de compilação. Não contém APK nem instalador .exe já compilados. O ambiente em que este pacote foi preparado não possui Android SDK/Gradle nem ambiente Windows/NSIS para compilar esses binários localmente.
-Também não há projeto Supabase criado/configurado nem URL/chave pública fornecida. O primeiro uso continuará solicitando a URL do projeto Supabase e a chave anon/publishable, como no aplicativo original.
+IMPORTAR DADOS
+1. Use “Baixar modelo CSV” no aplicativo.
+2. Preencha o arquivo em UTF-8. Patrimônio, Material, Sala e Quantidade são obrigatórios.
+3. Use uma das salas: Sala de mergulho, Sala de incêndio, Sala de SAPA, Sala de Motores ou Escritório.
+4. Selecione “Importar CSV”. Patrimônios existentes serão atualizados e os demais serão adicionados.
 
-COMO GERAR OS INSTALADORES
-1. Crie um repositório no GitHub e envie todos os arquivos desta pasta para a branch main.
-2. Abra a aba Actions do repositório.
-3. Execute “Gerar APK Android e instalador Windows” (Run workflow), ou faça um push na branch main.
-4. Quando os dois trabalhos terminarem, abra a execução e baixe os artefatos:
-   - APK-Android-Estoque-SAO7: contém app-debug.apk, instalável em Android (pode ser necessário autorizar instalação desta origem).
-   - Instalador-Windows-Estoque-SAO7: contém o instalador .exe.
-5. No Android, instale o APK. No Windows, execute o .exe.
+GERAR O APK
+Com as dependências Android disponíveis, execute `npm run android:build` na raiz do repositório. O APK debug será criado em `android/app/build/outputs/apk/debug/app-debug.apk`.
 
-CONFIGURAÇÃO ONLINE (NECESSÁRIA PARA COMPARTILHAR DADOS)
-1. Crie um projeto em https://supabase.com/.
-2. No SQL Editor, execute o arquivo supabase.sql.
-3. Em Project Settings > API Keys, copie a chave publicável (ou a chave anon legada). A URL do projeto é https://wnyqpgbtcechpagmmnne.supabase.co; o endpoint REST https://wnyqpgbtcechpagmmnne.supabase.co/rest/v1/ também é aceito e convertido automaticamente pelo app.
-4. A chave publishable está configurada no build do aplicativo. O workflow gera o APK conectado automaticamente; builds locais também usam essa chave, a menos que uma chave seja fornecida pelas variáveis de ambiente.
-5. Cada funcionário cria sua própria conta com e-mail e senha.
-
-SEGURANÇA
-Nunca informe nem embuta a chave service_role/secret. Use somente a chave pública anon/publishable com as políticas RLS do SQL. A chave publicável ficará incluída no APK (é pública por definição); a segurança dos dados depende das políticas RLS. Faça testes com dados fictícios antes do uso operacional. A conta/projeto Supabase e a hospedagem/serviço de backend precisam permanecer ativos para sincronização entre dispositivos.
-
-OBSERVAÇÃO
-O APK gerado pelo workflow é uma versão debug para instalação interna/testes. Para distribuição institucional ampla, recomenda-se gerar e assinar uma versão release com uma chave de assinatura mantida em segurança.
+Também é possível executar o workflow “Gerar APK Android Offline” na aba Actions do GitHub depois que as alterações do aplicativo estiverem na branch principal. O APK é publicado como artefato da execução.

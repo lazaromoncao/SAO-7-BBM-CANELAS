@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Controle de estoque e patrimônio da SAO 7 BBM - CANELAS",
   "short_name": "Estoque SAO 7",
-  "description": "Gestão compartilhada de materiais e patrimônio.",
+  "description": "Controle local de materiais e patrimônio, sem internet.",
   "lang": "pt-BR",
   "start_url": "./",
   "scope": "./",
