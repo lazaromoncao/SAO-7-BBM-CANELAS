@@ -1,0 +1,6 @@
+{
+  "appId": "br.mg.cbmmg.sao7.canelas.estoque",
+  "appName": "Estoque SAO 7 BBM Canelas",
+  "webDir": "dist",
+  "server": { "androidScheme": "https" }
+}

@@ -1,0 +1,33 @@
+CONTROLE DE PATRIMÔNIO E ESTOQUE ONLINE
+
+O que já está preparado:
+- Login individual por e-mail e senha.
+- Cinco salas/pastas: Sala de mergulho, Sala de incêndio, Sala de SAPA, Sala de Motores e Escritório.
+- Cadastro de número de patrimônio, nome, quantidade, número de série, estado, descrição e foto.
+- Pesquisa por número de patrimônio ou nome.
+- Entrada e saída com histórico de movimentações.
+- Indicadores e sincronização em tempo real entre usuários.
+- Todos os usuários autenticados podem cadastrar, editar e excluir.
+- Sem fornecedores e sem controle de preços/valores.
+
+IMPORTANTE: o pacote é o aplicativo-base pronto para conectar. Para ficar acessível pela internet a todos os funcionários, ainda é necessário criar/configurar um projeto Supabase e publicar o arquivo index.html em uma hospedagem HTTPS. Não existe uma URL pública ativa criada automaticamente por este pacote.
+
+PASSO A PASSO
+1. Crie uma conta em https://supabase.com/ e crie um projeto.
+2. No painel do projeto, abra SQL Editor > New query.
+3. Copie todo o conteúdo do arquivo supabase.sql, cole no editor e clique Run.
+4. Em Project Settings > API, copie Project URL e a chave anon/publicable (NUNCA use service_role).
+5. Publique index.html em uma hospedagem de site estático HTTPS, como Cloudflare Pages ou Netlify. Você pode publicar o arquivo como um site estático.
+6. Abra o endereço publicado. Na primeira tela, informe Project URL e chave pública.
+7. Cada funcionário deve criar seu próprio usuário com e-mail e senha pelo botão “Criar usuário”.
+8. Se a confirmação de e-mail estiver habilitada, cada funcionário deverá confirmar o e-mail antes de entrar.
+
+SEGURANÇA E ADMINISTRAÇÃO
+- As políticas do banco permitem que qualquer usuário autenticado veja, crie, edite e exclua os materiais e veja/registre movimentações, conforme a configuração solicitada.
+- A chave service_role é secreta e nunca deve ser colocada no navegador ou enviada aos funcionários.
+- Fotos são públicas para visualização por URL; somente usuários autenticados podem enviar/alterar/excluir fotos.
+- O plano gratuito do provedor tem limites e pode sofrer pausas por inatividade; consulte os limites atuais do Supabase e da hospedagem.
+- Faça backups periódicos no painel Supabase.
+
+NOTA TÉCNICA
+Este é um ponto de partida funcional, mas deve ser testado com dados fictícios antes de uso operacional. A movimentação atualiza o saldo e registra o histórico em uma única transação no banco. Recomenda-se testar permissões, backups e fluxo de cadastro antes do uso operacional.
