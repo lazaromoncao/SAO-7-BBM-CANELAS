@@ -44,6 +44,10 @@ drop policy if exists "Usuários autenticados podem inserir movimentações" on 
 create policy "Usuários autenticados podem consultar movimentações" on public.stock_movements for select to authenticated using (true);
 create policy "Usuários autenticados podem inserir movimentações" on public.stock_movements for insert to authenticated with check (true);
 
+grant usage on schema public to authenticated;
+grant select, insert, update, delete on public.materials to authenticated;
+grant select, insert on public.stock_movements to authenticated;
+
 -- Bucket público para exibição das fotos. O envio exige autenticação.
 insert into storage.buckets (id, name, public, file_size_limit, allowed_mime_types)
 values ('material-photos','material-photos',true,5242880,array['image/jpeg','image/png','image/webp'])
