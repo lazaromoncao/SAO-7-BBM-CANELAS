@@ -10,17 +10,16 @@ O que já está preparado:
 - Todos os usuários autenticados podem cadastrar, editar e excluir.
 - Sem fornecedores e sem controle de preços/valores.
 
-IMPORTANTE: o pacote é o aplicativo-base pronto para conectar. Para ficar acessível pela internet a todos os funcionários, ainda é necessário criar/configurar um projeto Supabase e publicar o arquivo index.html em uma hospedagem HTTPS. Não existe uma URL pública ativa criada automaticamente por este pacote.
+IMPORTANTE: o repositório inclui um workflow do GitHub Actions para publicar o aplicativo no GitHub Pages. Depois de selecionar GitHub Actions em Settings > Pages e enviar as alterações para a branch main, o endereço público aparecerá em Settings > Pages. Para os dados funcionarem, execute primeiro o arquivo supabase.sql no projeto Supabase configurado.
 
 PASSO A PASSO
-1. Crie uma conta em https://supabase.com/ e crie um projeto.
+1. Use o projeto Supabase existente `wnyqpgbtcechpagmmnne`.
 2. No painel do projeto, abra SQL Editor > New query.
 3. Copie todo o conteúdo do arquivo supabase.sql, cole no editor e clique Run.
-4. Em Project Settings > API, copie Project URL e a chave anon/publicable (NUNCA use service_role).
-5. Publique index.html em uma hospedagem de site estático HTTPS, como Cloudflare Pages ou Netlify. Você pode publicar o arquivo como um site estático.
-6. Abra o endereço publicado. Na primeira tela, informe Project URL e chave pública.
-7. Cada funcionário deve criar seu próprio usuário com e-mail e senha pelo botão “Criar usuário”.
-8. Se a confirmação de e-mail estiver habilitada, cada funcionário deverá confirmar o e-mail antes de entrar.
+4. No GitHub, selecione GitHub Actions como origem em Settings > Pages e envie as alterações para main. O workflow publica o site e configura a URL e a chave pública do Supabase no build.
+5. Em Supabase > Authentication > URL Configuration, adicione o endereço do site em Redirect URLs e, se a confirmação de e-mail estiver habilitada, configure-o também como Site URL.
+6. Cada funcionário autorizado deve criar seu próprio usuário com e-mail e senha pelo botão “Criar usuário”.
+7. Se a confirmação de e-mail estiver habilitada, cada funcionário deverá confirmar o e-mail antes de entrar.
 
 SEGURANÇA E ADMINISTRAÇÃO
 - As políticas do banco permitem que qualquer usuário autenticado veja, crie, edite e exclua os materiais e veja/registre movimentações, conforme a configuração solicitada.

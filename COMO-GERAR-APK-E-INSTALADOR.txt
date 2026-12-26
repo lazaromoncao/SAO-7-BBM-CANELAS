@@ -10,7 +10,7 @@ O QUE ESTE PACOTE CONTÉM
 
 IMPORTANTE SOBRE O ESTÁGIO
 Este pacote contém os projetos e a automação de compilação. Não contém APK nem instalador .exe já compilados. O ambiente em que este pacote foi preparado não possui Android SDK/Gradle nem ambiente Windows/NSIS para compilar esses binários localmente.
-Também não há projeto Supabase criado/configurado nem URL/chave pública fornecida. O primeiro uso continuará solicitando a URL do projeto Supabase e a chave anon/publishable, como no aplicativo original.
+O repositório contém um workflow para publicar a versão web no GitHub Pages e já configura a URL e a chave publicável do projeto Supabase. Execute o arquivo supabase.sql no projeto antes de usar o sistema.
 
 COMO GERAR OS INSTALADORES
 1. Crie um repositório no GitHub e envie todos os arquivos desta pasta para a branch main.
@@ -21,12 +21,18 @@ COMO GERAR OS INSTALADORES
    - Instalador-Windows-Estoque-SAO7: contém o instalador .exe.
 5. No Android, instale o APK. No Windows, execute o .exe.
 
+PUBLICAR A VERSÃO WEB
+1. No GitHub, abra Settings > Pages e selecione GitHub Actions como origem.
+2. Envie as alterações para main ou execute Actions > Publicar aplicativo web.
+3. Ao concluir, abra Settings > Pages para obter o endereço público.
+4. Em Supabase > Authentication > URL Configuration, adicione esse endereço em Redirect URLs.
+
 CONFIGURAÇÃO ONLINE (NECESSÁRIA PARA COMPARTILHAR DADOS)
-1. Crie um projeto em https://supabase.com/.
+1. Use o projeto existente `wnyqpgbtcechpagmmnne` em https://supabase.com/.
 2. No SQL Editor, execute o arquivo supabase.sql.
-3. Em Project Settings > API Keys, copie a chave publicável (ou a chave anon legada). A URL do projeto é https://wnyqpgbtcechpagmmnne.supabase.co; o endpoint REST https://wnyqpgbtcechpagmmnne.supabase.co/rest/v1/ também é aceito e convertido automaticamente pelo app.
-4. A chave publishable está configurada no build do aplicativo. O workflow gera o APK conectado automaticamente; builds locais também usam essa chave, a menos que uma chave seja fornecida pelas variáveis de ambiente.
-5. Cada funcionário cria sua própria conta com e-mail e senha.
+3. A URL do projeto é https://wnyqpgbtcechpagmmnne.supabase.co; a URL e a chave publishable já estão configuradas no build do aplicativo. Se substituir a chave, use somente a chave publicável/anon, nunca service_role.
+4. Os workflows geram o APK e o site conectado automaticamente; builds locais também usam essa chave, a menos que uma chave seja fornecida pelas variáveis de ambiente.
+5. Cada funcionário autorizado cria sua própria conta com e-mail e senha.
 
 SEGURANÇA
 Nunca informe nem embuta a chave service_role/secret. Use somente a chave pública anon/publishable com as políticas RLS do SQL. A chave publicável ficará incluída no APK (é pública por definição); a segurança dos dados depende das políticas RLS. Faça testes com dados fictícios antes do uso operacional. A conta/projeto Supabase e a hospedagem/serviço de backend precisam permanecer ativos para sincronização entre dispositivos.
